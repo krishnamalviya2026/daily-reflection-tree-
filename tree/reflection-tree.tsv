@@ -1,0 +1,49 @@
+id	parentId	type	text	options	target	signal
+
+START	null	start	Good evening. Let's reflect on your day.			
+
+A1_Q1	START	question	How would you describe your day overall?	Productive|Stressful|Mixed|Frustrating		
+
+A1_D1	A1_Q1	decision		answer=Productive|Mixed:A1_Q2_HIGH;answer=Stressful|Frustrating:A1_Q2_LOW		
+
+A1_Q2_HIGH	A1_D1	question	When things went well, what made it happen?	My effort|Team support|Luck|Adaptability		axis1:internal
+
+A1_Q2_LOW	A1_D1	question	When things didn’t go well, what was your first reaction?	Improve myself|Blame others|Bad luck|Feel stuck		axis1:external
+
+A1_Q3	A1_Q2_HIGH	question	How did you respond to challenges?	Took initiative|Collaborated|Waited|Avoided		axis1:internal
+A1_Q4	A1_Q2_LOW	question	What did you do next?	Tried again|Waited for help|Ignored issue|Complained		axis1:external
+
+A1_R1	A1_Q3	reflection	You showed ownership in your actions today. That reflects strong personal agency.			axis1:internal
+A1_R2	A1_Q4	reflection	Some moments felt out of your control. Noticing where you still had choice is key.			axis1:external
+
+B1	A1_R1	bridge	Now let’s look at what you contributed today.		A2_Q1	
+B2	A1_R2	bridge	Now let’s look at what you contributed today.		A2_Q1	
+
+A2_Q1	null	question	Which describes your behavior today?	Helped someone|Did extra work|Expected recognition|Felt others lacking		
+
+A2_D1	A2_Q1	decision		answer=Helped someone|Did extra work:A2_Q2_HIGH;answer=Expected recognition|Felt others lacking:A2_Q2_LOW		
+
+A2_Q2_HIGH	A2_D1	question	Why did you go beyond your role?	Help team|Learn|Responsibility|Habit		axis2:contribution
+
+A2_Q2_LOW	A2_D1	question	What frustrated you most?	Lack of credit|Others’ work|Unfair tasks|Too much work		axis2:entitlement
+
+A2_Q3	A2_Q2_HIGH	question	How often do you contribute extra?	Often|Sometimes|Rarely|Never		axis2:contribution
+A2_Q4	A2_Q2_LOW	question	How do you react to unfairness?	Complain|Discuss|Ignore|Withdraw		axis2:entitlement
+
+A2_R1	A2_Q3	reflection	You focus on contributing value. This builds long-term trust and growth.			axis2:contribution
+A2_R2	A2_Q4	reflection	You noticed gaps in fairness. Reflecting on contribution can shift perspective.			axis2:entitlement
+
+B3	A2_R1	bridge	Now let’s expand your perspective beyond yourself.		A3_Q1	
+B4	A2_R2	bridge	Now let’s expand your perspective beyond yourself.		A3_Q1	
+
+A3_Q1	null	question	Who was most affected by today’s challenges?	Only me|Team|Colleague|Customer		
+
+A3_Q2	A3_Q1	question	How did you respond?	Focused on self|Helped team|Supported colleague|Considered impact		axis3:self
+
+A3_Q3	A3_Q2	question	What mattered most to you?	My tasks|Team success|Helping others|End results		axis3:altro
+
+A3_R1	A3_Q3	reflection	Your awareness of others reflects a broader perspective and growth mindset.			axis3:altro
+
+SUMMARY	A3_R1	summary	Today you showed {axis1.dominant} control, {axis2.dominant} mindset, and {axis3.dominant} awareness.			
+
+END	SUMMARY	end	Reflection complete. See you tomorrow.			
